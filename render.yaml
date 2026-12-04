@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: aditi-hrishikesh-patrika
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
