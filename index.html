@@ -8,7 +8,7 @@
   <meta name="description" content="With the blessings of Almighty and our elders, you are cordially invited to the wedding ceremony of Hrishikesh &amp; Aditi on 19th December 2026 in Kolhapur." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Hrishikesh &amp; Aditi | Wedding Patrika" />
-  <meta property="og:description" content="Tap to open the Wedding Invitation • 18th &amp; 19th Dec 2026 • Mahasainik Darbar Hall, Kolhapur" />
+  <meta property="og:description" content="Tap to open the Wedding Invitation • 19th Dec 2026 • Mahasainik Darbar Hall, Kolhapur" />
   <meta property="og:image" content="assets/couple.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <!-- Tailwind CSS -->
@@ -78,8 +78,8 @@
 
     @media (min-width: 500px) {
       .patrika-viewport {
-        max-width: 430px;
-        height: min(92dvh, 880px);
+        width: min(92vw, 430px, calc(92dvh * 574 / 1024));
+        height: min(92dvh, 767px);
         border-radius: 34px;
         border: 6px solid #222e1e;
       }
@@ -95,29 +95,15 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
     }
 
-    /* Lantern Gentle Sway */
-    @keyframes lanternSway {
-      0%, 100% { transform: rotate(-2.4deg); }
-      50% { transform: rotate(2.4deg); }
-    }
-    .lantern-sway-1 {
-      transform-origin: top center;
-      animation: lanternSway 4.2s ease-in-out infinite;
-    }
-    .lantern-sway-2 {
-      transform-origin: top center;
-      animation: lanternSway 5.1s ease-in-out infinite reverse;
-    }
-
     /* Wax Seal Pulse */
     @keyframes sealPulse {
       0%, 100% {
         transform: translate(-50%, -50%) scale(1);
-        box-shadow: 0 10px 28px rgba(45, 68, 34, 0.38), 0 0 0 0 rgba(197, 143, 61, 0.55);
+        box-shadow: 0 0 0 0 rgba(212, 165, 74, 0.52);
       }
       50% {
-        transform: translate(-50%, -50%) scale(1.04);
-        box-shadow: 0 14px 34px rgba(45, 68, 34, 0.48), 0 0 0 12px rgba(197, 143, 61, 0);
+        transform: translate(-50%, -50%) scale(1.02);
+        box-shadow: 0 0 0 12px rgba(212, 165, 74, 0);
       }
     }
 
@@ -136,18 +122,30 @@
       pointer-events: none;
     }
 
-    /* Envelope Flaps matching Sage Green & Ivory Reference */
+    /* Seamless Full Cover Base (hides immediately when opening so 3D flaps separate cleanly) */
+    .envelope-cover-still {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: url('assets/envelope-cover.jpg') center / 100% 100% no-repeat;
+      transition: opacity 0.1s ease;
+    }
+    .envelope-layer.opened .envelope-cover-still {
+      opacity: 0;
+    }
+
+    /* Envelope Flaps sliced directly from the cover image */
     .flap {
       position: absolute;
       inset: 0;
+      background: url('assets/envelope-cover.jpg') center / 100% 100% no-repeat;
       transition: transform 1.05s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.9s ease;
       will-change: transform;
     }
 
-    /* Left Flap (Sage Green) */
+    /* Left Flap */
     .flap-left {
-      clip-path: polygon(0 38%, 50% 62%, 0 86%);
-      background: linear-gradient(125deg, #7f916d 0%, #98a986 65%, #738561 100%);
+      clip-path: polygon(0 38.6%, 49.5% 63.2%, 0 88.3%);
       z-index: 2;
       transform-origin: left center;
     }
@@ -155,10 +153,9 @@
       transform: rotateY(-120deg) translateX(-30px);
     }
 
-    /* Right Flap (Sage Green) */
+    /* Right Flap */
     .flap-right {
-      clip-path: polygon(100% 38%, 50% 62%, 100% 86%);
-      background: linear-gradient(235deg, #7f916d 0%, #98a986 65%, #738561 100%);
+      clip-path: polygon(100% 38.6%, 49.5% 63.2%, 100% 88.3%);
       z-index: 2;
       transform-origin: right center;
     }
@@ -166,10 +163,9 @@
       transform: rotateY(120deg) translateX(30px);
     }
 
-    /* Bottom Flap (Sage Green) */
+    /* Bottom Flap */
     .flap-bottom {
-      clip-path: polygon(0 86%, 50% 62%, 100% 86%, 100% 100%, 0 100%);
-      background: linear-gradient(0deg, #869874 0%, #9bab89 78%, #778965 100%);
+      clip-path: polygon(0 88.3%, 49.5% 63.2%, 100% 88.3%, 100% 100%, 0 100%);
       z-index: 3;
       transform-origin: bottom center;
     }
@@ -177,73 +173,33 @@
       transform: rotateX(-130deg) translateY(40px);
     }
 
-    /* Top Flap (Ivory Cream with "You are Invited") */
+    /* Top Flap */
     .flap-top {
-      clip-path: polygon(0 0, 100% 0, 100% 38%, 50% 62%, 0 38%);
-      background: radial-gradient(circle at 50% 35%, #fdfaf0 0%, #f5ebd4 65%, #e8dcc0 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 38.6%, 49.5% 63.2%, 0 38.6%);
       z-index: 4;
       transform-origin: top center;
-      filter: drop-shadow(0 8px 14px rgba(42, 61, 32, 0.25));
     }
     .envelope-layer.opened .flap-top {
       transform: rotateX(155deg) translateY(-30px);
     }
 
-    /* Metallic Gold Seam Lines SVG */
-    .envelope-seams {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 5;
-      pointer-events: none;
-      transition: opacity 0.45s ease;
-    }
-    .envelope-layer.opened .envelope-seams {
-      opacity: 0;
-    }
-
-    /* Central Tap to Open Seal */
+    /* Central Tap to Open Hit Target aligned over the Medallion Seal */
     .wax-seal-btn {
       position: absolute;
-      left: 50%;
-      top: 62%;
+      left: 49.5%;
+      top: 63.2%;
       transform: translate(-50%, -50%);
-      width: clamp(104px, 28vw, 120px);
-      height: clamp(104px, 28vw, 120px);
+      width: 31%;
+      aspect-ratio: 1 / 1;
       border-radius: 9999px;
       z-index: 10;
       cursor: pointer;
-      border: 4px solid #c5913e;
-      background: radial-gradient(circle at 35% 30%, #fffdf6 0%, #f4ecd7 60%, #dfd1ae 100%);
-      box-shadow:
-        0 10px 26px rgba(34, 52, 26, 0.38),
-        inset 0 2px 5px rgba(255, 255, 255, 0.9),
-        inset 0 -3px 6px rgba(140, 96, 36, 0.35);
+      border: none;
+      background: transparent;
+      padding: 0;
       animation: sealPulse 2.8s infinite ease-in-out;
       transition: transform 0.35s ease, opacity 0.35s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       touch-action: manipulation;
-    }
-
-    .wax-seal-btn::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 9999px;
-      border: 2px solid #9e6b27;
-      box-shadow: inset 0 0 0 1.5px rgba(255, 250, 236, 0.75);
-    }
-
-    .wax-seal-btn::after {
-      content: "";
-      position: absolute;
-      inset: 9px;
-      border-radius: 9999px;
-      border: 1px dashed rgba(122, 140, 94, 0.55);
     }
 
     .wax-seal-btn:active {
@@ -345,7 +301,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 45;
+      z-index: 35;
     }
 
     /* Toast Notification */
@@ -381,14 +337,11 @@
     <!-- Subtle Paper Texture -->
     <div class="paper-grain" aria-hidden="true"></div>
 
-    <!-- Clean Thin Gold Inner Frame Border -->
-    <div class="pointer-events-none absolute inset-2.5 rounded-[22px] z-30" style="box-shadow: inset 0 0 0 1.5px rgba(184,136,62,0.52), inset 0 0 0 3px rgba(255,252,242,0.45);" aria-hidden="true"></div>
-
     <!-- Ambient Falling Cream Rose Petals Canvas -->
     <canvas id="petalsCanvas"></canvas>
 
     <!-- Background Wedding Song (plays after Tap to Open and loops while card is open) -->
-    <audio id="weddingAudio" src="assets/wedding-song.mp3" preload="auto" loop playsinline></audio>
+    <audio id="weddingAudio" src="assets/wedding-song.mp3?v=2" preload="auto" loop playsinline></audio>
 
     <!-- Shared Botanical & Gold Foil SVG Library -->
     <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
@@ -458,230 +411,18 @@
     <!-- =========================================================
          1. OUTSIDE VIEW: SAGE GREEN & IVORY FLORAL ENVELOPE
          ========================================================= -->
-    <section id="envelopeLayer" class="envelope-layer" aria-label="Wedding Invitation Envelope Cover">
+    <section id="envelopeLayer" class="envelope-layer cursor-pointer" onclick="openEnvelope()" aria-label="Wedding Invitation Envelope Cover">
+      <!-- Seamless Cover Image Layer -->
+      <div class="envelope-cover-still" aria-hidden="true"></div>
 
-      <!-- Left & Right Envelope Flaps (Sage Green) -->
-      <div class="flap flap-left"></div>
-      <div class="flap flap-right"></div>
+      <!-- 3D Opening Envelope Flaps sliced from the exact cover design -->
+      <div class="flap flap-left" aria-hidden="true"></div>
+      <div class="flap flap-right" aria-hidden="true"></div>
+      <div class="flap flap-bottom" aria-hidden="true"></div>
+      <div class="flap flap-top" aria-hidden="true"></div>
 
-      <!-- Bottom Envelope Flap (Sage Green) with Creamy Ivory Rose Bouquets -->
-      <div class="flap flap-bottom">
-        <!-- Bottom Left Cream Rose Bouquet -->
-        <div class="absolute bottom-0 left-0 w-48 h-52 min-[390px]:w-56 min-[390px]:h-60 pointer-events-none">
-          <svg class="w-full h-full" viewBox="0 0 220 240" fill="none">
-            <path d="M16 205 Q10 140 24 85" stroke="#536837" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <path d="M55 225 Q115 224 168 205" stroke="#536837" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-            <use href="#leafVeined" transform="translate(14 140) rotate(-75) scale(1.1)"/>
-            <use href="#leafVeined" transform="translate(26 108) rotate(-45) scale(0.95)"/>
-            <use href="#leafVeined" transform="translate(16 175) rotate(-110) scale(1.15)"/>
-            <use href="#leafVeined" transform="translate(60 170) rotate(-35) scale(1.2)"/>
-            <use href="#leafVeined" transform="translate(95 215) rotate(12) scale(1.15)"/>
-            <use href="#leafVeined" transform="translate(132 222) rotate(-8) scale(1.0)"/>
-            <use href="#leafVeined" transform="translate(72 228) rotate(25) scale(1.05)"/>
-            <use href="#bloomGold" transform="translate(64 158) scale(0.9)"/>
-            <use href="#bloomGold" transform="translate(122 214) scale(0.8)"/>
-            <use href="#jasmine" transform="translate(22 86) scale(1.0)"/>
-            <use href="#jasmine" transform="translate(46 138) scale(1.15)"/>
-            <use href="#jasmine" transform="translate(94 176) scale(1.1)"/>
-            <use href="#jasmine" transform="translate(110 192) scale(0.9)"/>
-            <use href="#jasmine" transform="translate(152 212) scale(0.95)"/>
-            <use href="#jasmine" transform="translate(168 202) scale(0.75)"/>
-          </svg>
-          <img src="assets/cream-rose.png" alt="" class="absolute bottom-5 left-0 w-24 h-24 min-[390px]:w-28 min-[390px]:h-28 object-contain drop-shadow-[0_6px_12px_rgba(32,48,22,0.3)]" />
-          <img src="assets/cream-rose.png" alt="" class="absolute bottom-0 left-16 w-14 h-14 min-[390px]:w-16 min-[390px]:h-16 object-contain rotate-12 drop-shadow-[0_4px_8px_rgba(32,48,22,0.24)]" />
-          <img src="assets/cream-rose.png" alt="" class="absolute bottom-24 left-1 w-10 h-10 object-contain -rotate-12 drop-shadow-[0_3px_6px_rgba(32,48,22,0.22)]" />
-        </div>
-
-        <!-- Bottom Right Cream Rose Bouquet & Climbing Stem -->
-        <div class="absolute bottom-0 right-0 w-48 h-56 min-[390px]:w-56 min-[390px]:h-64 pointer-events-none">
-          <svg class="w-full h-full" viewBox="0 0 220 260" fill="none">
-            <path d="M198 220 Q208 140 194 62" stroke="#536837" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-            <path d="M168 242 Q105 244 48 226" stroke="#536837" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-            <use href="#leafVeined" transform="translate(202 152) scale(-1.1 1.1) rotate(-70)"/>
-            <use href="#leafVeined" transform="translate(194 110) scale(-0.95 0.95) rotate(-52)"/>
-            <use href="#leafVeined" transform="translate(196 76) scale(-0.8 0.8) rotate(-42)"/>
-            <use href="#leafVeined" transform="translate(158 186) scale(-1.2 1.2) rotate(-32)"/>
-            <use href="#leafVeined" transform="translate(122 232) scale(-1.15 1.15) rotate(12)"/>
-            <use href="#leafVeined" transform="translate(82 242) scale(-1.0 1.0) rotate(-6)"/>
-            <use href="#leafVeined" transform="translate(148 248) scale(-1.05 1.05) rotate(22)"/>
-            <use href="#bloomGold" transform="translate(196 118) scale(0.9)"/>
-            <use href="#bloomGold" transform="translate(152 174) scale(0.85)"/>
-            <use href="#jasmine" transform="translate(168 156) scale(1.15)"/>
-            <use href="#jasmine" transform="translate(142 198) scale(1.1)"/>
-            <use href="#jasmine" transform="translate(100 222) scale(1.0)"/>
-            <use href="#jasmine" transform="translate(74 238) scale(0.9)"/>
-            <use href="#jasmine" transform="translate(178 96) scale(0.95)"/>
-          </svg>
-          <img src="assets/cream-rose.png" alt="" class="absolute bottom-2 right-1 w-24 h-24 min-[390px]:w-28 min-[390px]:h-28 object-contain -scale-x-100 drop-shadow-[0_6px_12px_rgba(32,48,22,0.3)]" />
-          <img src="assets/cream-rose.png" alt="" class="absolute bottom-0 right-16 w-14 h-14 min-[390px]:w-16 min-[390px]:h-16 object-contain drop-shadow-[0_4px_8px_rgba(32,48,22,0.24)]" />
-          <img src="assets/cream-rose.png" alt="" class="absolute bottom-22 right-0 w-11 h-11 object-contain rotate-12 drop-shadow-[0_3px_6px_rgba(32,48,22,0.22)]" />
-          <img src="assets/cream-rose.png" alt="" class="absolute bottom-40 right-3 w-8 h-8 object-contain drop-shadow-[0_2px_5px_rgba(32,48,22,0.2)]" />
-        </div>
-      </div>
-
-      <!-- Top Envelope Flap (Ivory Cream with Hanging Lanterns, Top Roses & "You are Invited") -->
-      <div class="flap flap-top">
-        <!-- Top Left Floral Cluster + Hanging Brass Lanterns -->
-        <div class="absolute top-0 left-0 w-44 h-64 pointer-events-none">
-          <!-- Hanging Lantern 1 (Outer Left) -->
-          <div class="lantern-sway-1 absolute left-1 min-[390px]:left-2 top-0 flex flex-col items-center">
-            <div class="w-[1.5px] h-24 border-l border-dotted border-[#9c6127] bg-gradient-to-b from-[#8c5a2b] to-[#d99f52]"></div>
-            <svg class="w-10 h-16 drop-shadow-md -mt-1" viewBox="0 0 48 80" fill="none">
-              <circle cx="24" cy="36" r="22" fill="url(#lanternAura)"/>
-              <path d="M24 3 L30 12 L18 12 Z" fill="#b87c35"/>
-              <ellipse cx="24" cy="14" rx="10" ry="3.2" fill="#8c5a2b"/>
-              <path d="M14 16 L34 16 L31 52 L17 52 Z" fill="url(#lanternGlow)" stroke="#8c5a2b" stroke-width="1.8"/>
-              <line x1="20" y1="16" x2="19.5" y2="52" stroke="#8c5a2b" stroke-width="1.1"/>
-              <line x1="28" y1="16" x2="28.5" y2="52" stroke="#8c5a2b" stroke-width="1.1"/>
-              <ellipse cx="24" cy="34" rx="4.5" ry="8" fill="#fffef5" opacity="0.96"/>
-              <path d="M15 53 L33 53 L24 67 Z" fill="#9c6127"/>
-              <circle cx="24" cy="70" r="2.3" fill="#b87c35"/>
-            </svg>
-          </div>
-
-          <!-- Hanging Lantern 2 (Inner Left) -->
-          <div class="lantern-sway-2 absolute left-9 min-[390px]:left-12 top-0 flex flex-col items-center">
-            <div class="w-[1.5px] h-14 border-l border-dotted border-[#9c6127] bg-gradient-to-b from-[#8c5a2b] to-[#d99f52]"></div>
-            <svg class="w-11 h-18 drop-shadow-md -mt-1" viewBox="0 0 48 80" fill="none">
-              <circle cx="24" cy="36" r="23" fill="url(#lanternAura)"/>
-              <path d="M24 3 L31 12 L17 12 Z" fill="#b87c35"/>
-              <ellipse cx="24" cy="14" rx="10.5" ry="3.4" fill="#8c5a2b"/>
-              <path d="M13 16 L35 16 L32 54 L16 54 Z" fill="url(#lanternGlow)" stroke="#8c5a2b" stroke-width="1.8"/>
-              <line x1="20" y1="16" x2="19.5" y2="54" stroke="#8c5a2b" stroke-width="1.1"/>
-              <line x1="28" y1="16" x2="28.5" y2="54" stroke="#8c5a2b" stroke-width="1.1"/>
-              <ellipse cx="24" cy="35" rx="5" ry="8.5" fill="#fffef5" opacity="0.98"/>
-              <path d="M14 55 L34 55 L24 69 Z" fill="#9c6127"/>
-              <circle cx="24" cy="72" r="2.5" fill="#b87c35"/>
-            </svg>
-          </div>
-
-          <!-- Top-Left Cream Rose Cluster -->
-          <div class="relative w-44 h-40">
-            <svg class="w-full h-full" viewBox="0 0 180 160" fill="none">
-              <use href="#leafVeined" transform="translate(60 18) rotate(22) scale(1.1)"/>
-              <use href="#leafVeined" transform="translate(96 14) rotate(8) scale(0.95)"/>
-              <use href="#leafVeined" transform="translate(18 66) rotate(72) scale(1.05)"/>
-              <use href="#leafVeined" transform="translate(46 44) rotate(48) scale(0.9)"/>
-              <use href="#bloomGold" transform="translate(106 10) scale(0.7)"/>
-              <use href="#bloomGold" transform="translate(12 56) scale(0.75)"/>
-              <use href="#jasmine" transform="translate(46 48) scale(1.0)"/>
-              <use href="#jasmine" transform="translate(86 30) scale(0.9)"/>
-              <use href="#jasmine" transform="translate(22 82) scale(0.85)"/>
-              <use href="#silkPetal" transform="translate(92 62) rotate(18) scale(0.95)"/>
-            </svg>
-            <img src="assets/cream-rose.png" alt="" class="absolute -top-3 -left-2 w-20 h-20 object-contain drop-shadow-[0_5px_10px_rgba(45,68,34,0.24)]" />
-            <img src="assets/cream-rose.png" alt="" class="absolute -top-2 left-12 w-11 h-11 object-contain rotate-12 drop-shadow-[0_3px_6px_rgba(45,68,34,0.2)]" />
-          </div>
-        </div>
-
-        <!-- Top Right Floral Cluster + Hanging Brass Lantern -->
-        <div class="absolute top-0 right-0 w-44 h-64 pointer-events-none">
-          <!-- Hanging Lantern Right -->
-          <div class="lantern-sway-1 absolute right-2 min-[390px]:right-4 top-0 flex flex-col items-center">
-            <div class="w-[1.5px] h-24 border-l border-dotted border-[#9c6127] bg-gradient-to-b from-[#8c5a2b] to-[#d99f52]"></div>
-            <svg class="w-11 h-18 drop-shadow-md -mt-1" viewBox="0 0 48 80" fill="none">
-              <circle cx="24" cy="36" r="23" fill="url(#lanternAura)"/>
-              <path d="M24 3 L31 12 L17 12 Z" fill="#b87c35"/>
-              <ellipse cx="24" cy="14" rx="10.5" ry="3.4" fill="#8c5a2b"/>
-              <path d="M13 16 L35 16 L32 54 L16 54 Z" fill="url(#lanternGlow)" stroke="#8c5a2b" stroke-width="1.8"/>
-              <line x1="20" y1="16" x2="19.5" y2="54" stroke="#8c5a2b" stroke-width="1.1"/>
-              <line x1="28" y1="16" x2="28.5" y2="54" stroke="#8c5a2b" stroke-width="1.1"/>
-              <ellipse cx="24" cy="35" rx="5" ry="8.5" fill="#fffef5" opacity="0.98"/>
-              <path d="M14 55 L34 55 L24 69 Z" fill="#9c6127"/>
-              <circle cx="24" cy="72" r="2.5" fill="#b87c35"/>
-            </svg>
-          </div>
-
-          <!-- Top-Right Cream Rose Cluster -->
-          <div class="relative ml-auto w-48 h-44">
-            <svg class="w-full h-full" viewBox="0 0 190 175" fill="none">
-              <use href="#leafVeined" transform="translate(115 20) scale(-1.1 1.1) rotate(22)"/>
-              <use href="#leafVeined" transform="translate(76 12) scale(-0.95 0.95) rotate(8)"/>
-              <use href="#leafVeined" transform="translate(172 72) scale(-1.05 1.05) rotate(68)"/>
-              <use href="#leafVeined" transform="translate(148 54) scale(-0.9 0.9) rotate(42)"/>
-              <use href="#bloomGold" transform="translate(178 66) scale(0.75)"/>
-              <use href="#bloomGold" transform="translate(78 12) scale(0.7)"/>
-              <use href="#jasmine" transform="translate(132 38) scale(1.05)"/>
-              <use href="#jasmine" transform="translate(168 88) scale(0.9)"/>
-              <use href="#jasmine" transform="translate(96 34) scale(0.85)"/>
-              <use href="#silkPetal" transform="translate(112 96) rotate(-25) scale(1.0)"/>
-              <use href="#silkPetal" transform="translate(106 160) rotate(22) scale(0.85)"/>
-            </svg>
-            <img src="assets/cream-rose.png" alt="" class="absolute -top-3 -right-2 w-20 h-20 object-contain -scale-x-100 drop-shadow-[0_5px_10px_rgba(45,68,34,0.24)]" />
-            <img src="assets/cream-rose.png" alt="" class="absolute -top-3 right-14 w-13 h-13 object-contain drop-shadow-[0_3px_6px_rgba(45,68,34,0.2)]" />
-          </div>
-        </div>
-
-        <!-- Centerpiece "You are Invited" in Forest Green with Gold & Green Filigree -->
-        <div class="absolute inset-x-0 top-[27%] flex flex-col items-center px-10 text-center select-none">
-          <!-- Top Ornate Flourish -->
-          <svg class="relative w-48 min-[390px]:w-56 h-7 mb-1.5" viewBox="0 0 240 28" fill="none">
-            <line x1="12" y1="14" x2="96" y2="14" stroke="#b68736" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="144" y1="14" x2="228" y2="14" stroke="#b68736" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M120 3 C124 10, 130 14, 142 14 C130 14, 124 18, 120 25 C116 18, 110 14, 98 14 C110 14, 116 10, 120 3Z" stroke="#b68736" stroke-width="1.4" fill="#4f6b3a"/>
-            <circle cx="120" cy="14" r="2.1" fill="#f7e8bc"/>
-            <path d="M46 14 C36 6, 26 10, 34 14 C26 18, 36 22, 46 14Z" stroke="#b68736" stroke-width="1.3"/>
-            <path d="M194 14 C204 6, 214 10, 206 14 C214 18, 204 22, 194 14Z" stroke="#b68736" stroke-width="1.3"/>
-          </svg>
-
-          <h1 class="relative font-serif-royal italic font-semibold text-[31px] min-[390px]:text-[38px] tracking-wide text-[#2d4a26] drop-shadow-[0_1px_1px_rgba(255,255,255,0.85)] leading-tight whitespace-nowrap">
-            You are Invited
-          </h1>
-
-          <!-- Bottom Ornate Flourish -->
-          <svg class="relative w-44 min-[390px]:w-52 h-7 mt-1.5" viewBox="0 0 240 28" fill="none">
-            <line x1="18" y1="14" x2="96" y2="14" stroke="#b68736" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="144" y1="14" x2="222" y2="14" stroke="#b68736" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M120 3 C124 10, 130 14, 142 14 C130 14, 124 18, 120 25 C116 18, 110 14, 98 14 C110 14, 116 10, 120 3Z" stroke="#b68736" stroke-width="1.4" fill="#4f6b3a"/>
-            <circle cx="120" cy="14" r="2.1" fill="#f7e8bc"/>
-            <path d="M52 14 C42 6, 32 10, 40 14 C32 18, 42 22, 52 14Z" stroke="#b68736" stroke-width="1.3"/>
-            <path d="M188 14 C198 6, 208 10, 200 14 C208 18, 198 22, 188 14Z" stroke="#b68736" stroke-width="1.3"/>
-          </svg>
-        </div>
-      </div>
-
-      <!-- 3D Metallic Golden Piping Seams along Envelope Folds -->
-      <svg class="envelope-seams" viewBox="0 0 100 100" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="goldPiping" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#8c5823"/>
-            <stop offset="28%" stop-color="#fae0a8"/>
-            <stop offset="50%" stop-color="#b47832"/>
-            <stop offset="72%" stop-color="#fff0c9"/>
-            <stop offset="100%" stop-color="#7c4b1b"/>
-          </linearGradient>
-        </defs>
-        <!-- Bottom Diagonal Edges with Soft Shadow -->
-        <line x1="0" y1="86" x2="50" y2="62" stroke="rgba(42,58,28,0.28)" stroke-width="1.35" transform="translate(0, 0.35)"/>
-        <line x1="100" y1="86" x2="50" y2="62" stroke="rgba(42,58,28,0.28)" stroke-width="1.35" transform="translate(0, 0.35)"/>
-        <line x1="0" y1="86" x2="50" y2="62" stroke="url(#goldPiping)" stroke-width="1.05"/>
-        <line x1="100" y1="86" x2="50" y2="62" stroke="url(#goldPiping)" stroke-width="1.05"/>
-        <!-- Top Flap Diagonal Edges with 3D Emboss -->
-        <line x1="0" y1="38" x2="50" y2="62" stroke="rgba(42,58,28,0.34)" stroke-width="1.6" transform="translate(0, 0.55)"/>
-        <line x1="100" y1="38" x2="50" y2="62" stroke="rgba(42,58,28,0.34)" stroke-width="1.6" transform="translate(0, 0.55)"/>
-        <line x1="0" y1="38" x2="50" y2="62" stroke="url(#goldPiping)" stroke-width="1.3"/>
-        <line x1="100" y1="38" x2="50" y2="62" stroke="url(#goldPiping)" stroke-width="1.3"/>
-      </svg>
-
-      <!-- Central Circular Gold & Ivory Medallion Seal ("Tap to Open") -->
-      <button id="tapToOpenBtn" type="button" onclick="openEnvelope()" class="wax-seal-btn" aria-label="Tap to Open Wedding Invitation">
-        <!-- Side Gold Studs matching reference -->
-        <span class="absolute -left-2 w-3 h-3 rounded-full bg-gradient-to-br from-[#fce0a6] to-[#9c6127] border border-[#744214] shadow"></span>
-        <span class="absolute -right-2 w-3 h-3 rounded-full bg-gradient-to-br from-[#fce0a6] to-[#9c6127] border border-[#744214] shadow"></span>
-
-        <!-- Top Mini Filigree inside Medallion -->
-        <svg class="w-10 h-2.5 text-[#647546] mb-0.5" viewBox="0 0 60 14" fill="none">
-          <path d="M6 7 H24 M36 7 H54 M30 2 C32 5, 34 7, 38 7 C34 7, 32 9, 30 12 C28 9, 26 7, 22 7 C26 7, 28 5, 30 2Z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        </svg>
-
-        <span class="font-serif-royal font-bold text-[24px] leading-none text-[#2d4a26] tracking-tight">Tap</span>
-        <span class="font-serif-royal font-semibold text-[13px] leading-tight text-[#3d5a2e] mt-0.5">to Open</span>
-
-        <!-- Bottom Mini Filigree inside Medallion -->
-        <svg class="w-10 h-2.5 text-[#647546] mt-0.5" viewBox="0 0 60 14" fill="none">
-          <path d="M6 7 H24 M36 7 H54 M30 2 C32 5, 34 7, 38 7 C34 7, 32 9, 30 12 C28 9, 26 7, 22 7 C26 7, 28 5, 30 2Z" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
-        </svg>
-      </button>
+      <!-- Central Medallion Hit Target ("Tap to Open") -->
+      <button id="tapToOpenBtn" type="button" onclick="openEnvelope()" class="wax-seal-btn" aria-label="Tap to Open Wedding Invitation"></button>
     </section>
 
 
@@ -689,10 +430,44 @@
          2. INSIDE VIEW: FULL SCROLLABLE WEDDING PATRIKA
          ========================================================= -->
     <div id="insideCardScroll" class="inside-card-scroll">
-      <div class="min-h-full px-5 pt-[max(2.25rem,calc(env(safe-area-inset-top)+1rem))] pb-[max(2.5rem,env(safe-area-inset-bottom))] relative overflow-hidden">
+      <!-- SECTION 1: HERO INVITATION SHEET (EXACT DESIGN WITH INTERACTIVE CONTROLS) -->
+      <header class="relative w-full reveal-item">
+        <img
+          src="assets/inside-hero.jpg"
+          alt="Shree Ganeshaya Namah - Hrishikesh and Aditi Wedding Invitation"
+          class="w-full h-auto block select-none pointer-events-none"
+        />
+
+        <!-- Interactive Hit Target: Audio Mute / Unmute Toggle -->
+        <button
+          id="audioToggleBtn"
+          type="button"
+          onclick="toggleAudio()"
+          aria-label="Mute wedding music"
+          class="absolute left-[88%] top-[6.0%] -translate-x-1/2 -translate-y-1/2 w-[8.2%] aspect-square rounded-full bg-transparent cursor-pointer flex items-center justify-center transition"
+        >
+          <span id="audioMutedIcon" class="hidden w-full h-full rounded-full bg-[#faf4e4] border border-[#9c6b28] flex items-center justify-center text-[#2d4a26] shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+              <line x1="23" y1="9" x2="17" y2="15"/>
+              <line x1="17" y1="9" x2="23" y2="15"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Interactive Hit Target: Scroll for Details -->
+        <a
+          href="#countdownSection"
+          onclick="event.preventDefault(); document.getElementById('countdownSection').scrollIntoView({ behavior: 'smooth' });"
+          aria-label="Scroll for wedding details"
+          class="absolute left-[32%] top-[84%] w-[36%] h-[9.2%] rounded-full cursor-pointer"
+        ></a>
+      </header>
+
+      <div class="px-5 pt-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] relative overflow-hidden">
 
         <!-- Soft Translucent Ivory-Sage Silk Swooshes -->
-        <svg class="pointer-events-none absolute inset-x-0 top-12 w-full h-[560px] opacity-65" viewBox="0 0 400 560" preserveAspectRatio="none" fill="none">
+        <svg class="pointer-events-none absolute inset-x-0 top-4 w-full h-[520px] opacity-65" viewBox="0 0 400 560" preserveAspectRatio="none" fill="none">
           <path d="M-20 195 Q160 115 420 265 L420 310 Q160 155 -20 235 Z" fill="#ffffff" opacity="0.48"/>
           <path d="M-20 355 Q200 280 420 420 L420 460 Q200 315 -20 390 Z" fill="#eef3e4" opacity="0.45"/>
           <use href="#silkPetal" transform="translate(52 152) rotate(32) scale(0.75)"/>
@@ -700,114 +475,8 @@
           <use href="#silkPetal" transform="translate(56 322) rotate(-25) scale(0.8)"/>
         </svg>
 
-        <!-- SECTION 1: AUSPICIOUS INVOCATION & COUPLE SPOTLIGHT -->
-        <header class="text-center reveal-item pt-0.5 relative z-10">
-          <!-- Ganesha / Auspicious Symbol SVG (Dotted Circle) -->
-          <div class="inline-flex flex-col items-center justify-center mb-1">
-            <svg class="w-11 h-11 text-[#2d4a26] mb-1.5" viewBox="0 0 48 48" fill="none">
-              <circle cx="24" cy="24" r="20" stroke="#a67c32" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
-              <path d="M24 9 C27 13, 27 17, 24 20 C21 17, 21 13, 24 9Z" fill="currentColor"/>
-              <path d="M16.5 21 C16.5 16, 31.5 16, 31.5 21 C31.5 25.5, 26 26.5, 25 30.5 C24 34, 27 36, 29.5 34" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-              <circle cx="24" cy="14.5" r="1.4" fill="#f8f1e1"/>
-            </svg>
-            <p class="font-serif-royal font-semibold text-[12.5px] tracking-[0.22em] uppercase text-[#3b572f] flex items-center justify-center gap-2">
-              <span class="opacity-70 text-[#9c6b28]">||</span>
-              <span>Shree Ganeshaya Namah</span>
-              <span class="opacity-70 text-[#9c6b28]">||</span>
-            </p>
-          </div>
-
-          <p class="text-[12.5px] text-[#3d5232] max-w-[300px] mx-auto leading-relaxed mt-1">
-            With the blessings of Almighty and our beloved elders, we cordially invite you to grace the auspicious wedding ceremony of
-          </p>
-
-          <!-- Couple Photo Ornate Gold Arch Frame -->
-          <div class="mt-6 mb-4 relative">
-            <div class="couple-arch-frame">
-              <!-- Delicate Golden Lotus & Sage Crest Sitting Right Above Arch Apex -->
-              <svg class="w-28 h-7 absolute -top-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none" viewBox="0 0 140 34" fill="none">
-                <path d="M8 28 Q36 28 54 22 M132 28 Q104 28 86 22" stroke="#a67c32" stroke-width="1.2" stroke-linecap="round"/>
-                <path d="M70 5 C73 12, 76 17, 70 23 C64 17, 67 12, 70 5 Z" fill="#eab968" stroke="#6f7f54" stroke-width="1"/>
-                <path d="M56 14 C62 15, 65 18, 67 23 C61 23, 57 19, 56 14 Z" fill="#899d6b" stroke="#536837" stroke-width="0.9"/>
-                <path d="M84 14 C78 15, 75 18, 73 23 C79 23, 83 19, 84 14 Z" fill="#899d6b" stroke="#536837" stroke-width="0.9"/>
-                <circle cx="24" cy="24" r="2.2" fill="#c5913e"/>
-                <circle cx="116" cy="24" r="2.2" fill="#c5913e"/>
-              </svg>
-
-              <div class="couple-arch-inner">
-                <img
-                  id="couplePhotoImg"
-                  src="assets/couple.jpg"
-                  alt="Hrishikesh and Aditi"
-                  class="w-full h-full object-cover object-bottom select-none pointer-events-none"
-                />
-                <!-- Subtle Bottom Vignette inside frame -->
-                <div class="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#1f2e18]/55 via-[#1f2e18]/12 to-transparent pointer-events-none"></div>
-              </div>
-
-              <!-- Symmetric Cream-Rose & Olive-Leaf Bouquets Hugging Arch Base -->
-              <div class="w-28 h-24 absolute -bottom-5 -left-8 z-20 pointer-events-none">
-                <svg class="w-full h-full" viewBox="0 0 120 100" fill="none">
-                  <use href="#leafVeined" transform="translate(22 50) rotate(-85) scale(0.82)"/>
-                  <use href="#leafVeined" transform="translate(34 38) rotate(-58) scale(0.75)"/>
-                  <use href="#leafVeined" transform="translate(56 80) rotate(12) scale(0.82)"/>
-                  <use href="#bloomGold" transform="translate(26 62) scale(0.55)"/>
-                </svg>
-                <img src="assets/cream-rose.png" alt="" class="absolute bottom-3 left-3 w-14 h-14 object-contain drop-shadow-[0_4px_8px_rgba(45,68,34,0.24)]" />
-                <img src="assets/cream-rose.png" alt="" class="absolute bottom-1 left-12 w-9 h-9 object-contain rotate-12 drop-shadow-[0_3px_6px_rgba(45,68,34,0.2)]" />
-              </div>
-              <div class="w-28 h-24 absolute -bottom-5 -right-8 z-20 pointer-events-none">
-                <svg class="w-full h-full" viewBox="0 0 120 100" fill="none">
-                  <use href="#leafVeined" transform="translate(98 50) scale(-0.82 0.82) rotate(-85)"/>
-                  <use href="#leafVeined" transform="translate(86 38) scale(-0.75 0.75) rotate(-58)"/>
-                  <use href="#leafVeined" transform="translate(64 80) scale(-0.82 0.82) rotate(12)"/>
-                  <use href="#bloomGold" transform="translate(94 62) scale(0.55)"/>
-                </svg>
-                <img src="assets/cream-rose.png" alt="" class="absolute bottom-3 right-3 w-14 h-14 object-contain -scale-x-100 drop-shadow-[0_4px_8px_rgba(45,68,34,0.24)]" />
-                <img src="assets/cream-rose.png" alt="" class="absolute bottom-1 right-12 w-9 h-9 object-contain -rotate-12 drop-shadow-[0_3px_6px_rgba(45,68,34,0.2)]" />
-              </div>
-            </div>
-          </div>
-
-          <!-- Couple Names in Sage & Gold Royal Typography -->
-          <div class="mt-5">
-            <h2 class="font-serif-royal font-bold text-[34px] min-[390px]:text-[37px] leading-none text-[#2d4a26] tracking-wide">
-              Hrishikesh <span class="font-script text-[36px] min-[390px]:text-[40px] font-normal text-[#879d6c] mx-0.5">&amp;</span> Aditi
-            </h2>
-            <div class="flex items-center justify-center gap-2.5 mt-2">
-              <span class="h-[1px] w-12 bg-gradient-to-r from-transparent to-[#a67c32]"></span>
-              <span class="text-[10.5px] uppercase tracking-[0.26em] font-semibold text-[#5b6f47]">Wedding Invitation</span>
-              <span class="h-[1px] w-12 bg-gradient-to-l from-transparent to-[#a67c32]"></span>
-            </div>
-          </div>
-
-          <!-- Scroll Down Pill Button + Double Chevrons -->
-          <div class="mt-3.5 flex flex-col items-center">
-            <a href="#eventsSection" class="inline-flex items-center justify-center px-5 py-1.5 rounded-full bg-[#fdfaf0]/90 border border-[#a67c32]/75 text-[10px] uppercase tracking-[0.2em] font-semibold text-[#2d4a26] shadow-sm hover:bg-white transition">
-              Scroll for Details
-            </a>
-            <a href="#eventsSection" aria-label="Scroll down" class="mt-1.5 text-[#6b7d59] animate-bounce">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 7l5 5 5-5M7 13l5 5 5-5"/>
-              </svg>
-            </a>
-          </div>
-        </header>
-
-        <!-- Royal Filigree Divider -->
-        <div class="flex justify-center mt-2 mb-5 reveal-item" aria-hidden="true">
-          <svg class="w-56 h-5 text-[#a67c32]/80" viewBox="0 0 220 24" fill="none">
-            <line x1="6" y1="12" x2="94" y2="12" stroke="currentColor" stroke-width="1"/>
-            <line x1="126" y1="12" x2="214" y2="12" stroke="currentColor" stroke-width="1"/>
-            <rect x="104" y="6" width="12" height="12" transform="rotate(45 110 12)" stroke="currentColor" stroke-width="1.2" fill="#e9eedf"/>
-            <circle cx="110" cy="12" r="2" fill="#2d4a26"/>
-            <circle cx="96" cy="12" r="1.3" fill="currentColor"/>
-            <circle cx="124" cy="12" r="1.3" fill="currentColor"/>
-          </svg>
-        </div>
-
         <!-- SECTION 2: LIVE COUNTDOWN TIMER -->
-        <section class="reveal-item">
+        <section id="countdownSection" class="reveal-item relative z-10">
           <div class="sage-glass-card p-4 text-center overflow-hidden">
             <div class="absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#c5913e] to-transparent"></div>
             <p class="font-serif-royal italic text-[17px] font-semibold text-[#2d4a26] mb-2.5">
@@ -834,60 +503,14 @@
           </div>
         </section>
 
-        <!-- SECTION 3: AUSPICIOUS CEREMONIES (ENGAGEMENT & HALDI + WEDDING MUHURAT) -->
+        <!-- SECTION 3: AUSPICIOUS CEREMONY (WEDDING MUHURAT) -->
         <section id="eventsSection" class="mt-6 space-y-4 reveal-item">
           <div class="text-center">
             <span class="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#6b7d59]">Celebrations</span>
-            <h3 class="font-serif-royal font-bold text-[28px] text-[#2d4a26] leading-tight">Wedding Ceremonies</h3>
+            <h3 class="font-serif-royal font-bold text-[28px] text-[#2d4a26] leading-tight">Wedding Ceremony</h3>
           </div>
 
-          <!-- Event 1: Engagement & Haldi Ceremony -->
-          <div class="sage-glass-card p-4 min-[390px]:p-5 relative overflow-hidden">
-            <div class="absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#c5913e] to-transparent"></div>
-            <svg class="absolute -right-3 -bottom-3 w-20 h-20 opacity-45 pointer-events-none" viewBox="0 0 80 80" fill="none">
-              <use href="#leafVeined" transform="translate(26 60) rotate(-35) scale(0.75)"/>
-              <use href="#bloomGold" transform="translate(56 54) scale(0.95)"/>
-            </svg>
-            <div class="flex items-start gap-3.5 relative z-10">
-              <!-- Ring & Haldi Bowl Icon -->
-              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#f8ebca] to-[#dfc07c] border border-[#a67c32]/45 flex items-center justify-center shrink-0 shadow-sm text-[#3c572c]">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 2.5L12 8 9.5 5.5 12 3z" />
-                  <circle cx="12" cy="14" r="6" />
-                </svg>
-              </div>
-              <div class="flex-1 min-w-0">
-                <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#dce5cf] text-[#2d4a26] mb-1">
-                  Day 1 &bull; Pre-Wedding Festivities
-                </span>
-                <h4 class="font-serif-royal font-bold text-[21px] min-[390px]:text-[22px] text-[#2d4a26] leading-snug">
-                  Engagement &amp; Haldi Ceremony
-                </h4>
-                <div class="mt-2 space-y-1 text-[13px] text-[#3d5232]">
-                  <p class="flex items-center gap-2 font-medium">
-                    <svg class="w-4 h-4 text-[#9c6b28] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
-                    </svg>
-                    <span>Friday, 18th December 2026</span>
-                  </p>
-                  <p class="flex items-center gap-2 font-medium">
-                    <svg class="w-4 h-4 text-[#9c6b28] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                    <span>At 6:00 PM Onwards</span>
-                  </p>
-                  <p class="flex items-center gap-2 text-[#526942]">
-                    <svg class="w-4 h-4 text-[#9c6b28] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
-                    </svg>
-                    <span>At the Wedding Venue</span>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Event 2: Wedding Muhurat -->
+          <!-- Wedding Muhurat -->
           <div class="sage-glass-card p-4 min-[390px]:p-5 relative overflow-hidden border-[#7a8f63]/65">
             <div class="absolute inset-x-8 top-0 h-[2.5px] bg-gradient-to-r from-transparent via-[#7a8f63] to-transparent"></div>
             <svg class="absolute -right-3 -bottom-3 w-20 h-20 opacity-45 pointer-events-none" viewBox="0 0 80 80" fill="none">
@@ -903,7 +526,7 @@
               </div>
               <div class="flex-1 min-w-0">
                 <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#4e653a] text-[#fdfaf0] mb-1">
-                  Day 2 &bull; Auspicious Wedding Ceremony
+                  Auspicious Wedding Ceremony
                 </span>
                 <h4 class="font-serif-royal font-bold text-[21px] min-[390px]:text-[22px] text-[#2d4a26] leading-snug">
                   Wedding Muhurat
@@ -975,23 +598,23 @@
           </div>
         </section>
 
-        <!-- SECTION 5: INVITED BY (SAWANT-BHOSLE FAMILY) -->
+        <!-- SECTION 5: INVITED BY (SAWANT-BHOSALE FAMILY) -->
         <section class="mt-6 reveal-item">
           <div class="sage-glass-card p-5 text-center overflow-hidden">
             <div class="absolute inset-x-8 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#c5913e] to-transparent"></div>
             <span class="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#6b7d59]">Cordially Invited By</span>
             <h3 class="font-serif-royal font-bold text-[25px] text-[#2d4a26] mt-0.5">
-              The Sawant-Bhosle Family
+              The Sawant-Bhosale Family
             </h3>
 
             <div class="w-28 h-[1px] bg-gradient-to-r from-transparent via-[#a67c32] to-transparent mx-auto my-3"></div>
 
             <ul class="space-y-2 font-serif-royal font-semibold text-[18px] text-[#2d4a26]">
               <li class="py-1.5 px-3 rounded-xl bg-gradient-to-r from-[#fffdf8]/50 via-[#fffdf8]/95 to-[#fffdf8]/50 border border-[#8d9e7b]/40">
-                Mr. Mahesh Abaso Sawant-Bhosle
+                Mr. Mahesh Abaso Sawant-Bhosale
               </li>
               <li class="py-1.5 px-3 rounded-xl bg-gradient-to-r from-[#fffdf8]/50 via-[#fffdf8]/95 to-[#fffdf8]/50 border border-[#8d9e7b]/40">
-                Mr. Satist Abaso Sawant-Bhosle
+                Mr. Satish Abaso Sawant-Bhosale
               </li>
             </ul>
           </div>
@@ -1010,7 +633,7 @@
               <!-- Contact -->
               <div class="flex items-center justify-between gap-2 bg-[#fffdf8]/95 border border-[#8d9e7b]/45 rounded-2xl p-3.5 shadow-sm">
                 <div class="min-w-0">
-                  <p class="font-serif-royal font-bold text-[17px] text-[#2d4a26] leading-tight truncate">Sawant-Bhosle Family</p>
+                  <p class="font-serif-royal font-bold text-[17px] text-[#2d4a26] leading-tight truncate">Sawant-Bhosale Family</p>
                   <p class="text-[13.5px] font-semibold text-[#5b6f47] mt-0.5">+91 98223 25900</p>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -1065,24 +688,52 @@
     const weddingAudio = document.getElementById('weddingAudio');
 
     let isEnvelopeOpen = false;
+    let isAudioMuted = false;
+
+    function updateAudioToggleUI() {
+      const btn = document.getElementById('audioToggleBtn');
+      const mutedIcon = document.getElementById('audioMutedIcon');
+      if (!btn || !mutedIcon) return;
+      if (isAudioMuted) {
+        mutedIcon.classList.remove('hidden');
+        btn.setAttribute('aria-label', 'Unmute wedding music');
+      } else {
+        mutedIcon.classList.add('hidden');
+        btn.setAttribute('aria-label', 'Mute wedding music');
+      }
+    }
 
     function startWeddingAudio() {
-      if (!weddingAudio) return;
+      if (!weddingAudio || isAudioMuted) return;
       try {
         weddingAudio.loop = true;
-        weddingAudio.currentTime = 0;
-        const playPromise = weddingAudio.play();
-        if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {});
+        if (weddingAudio.paused) {
+          const playPromise = weddingAudio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
         }
       } catch (e) {
         // Ignore playback restriction errors
       }
     }
 
+    function toggleAudio() {
+      if (!weddingAudio) return;
+      isAudioMuted = !isAudioMuted;
+      if (isAudioMuted) {
+        weddingAudio.pause();
+        showToast('Music muted');
+      } else {
+        startWeddingAudio();
+        showToast('Music playing');
+      }
+      updateAudioToggleUI();
+    }
+
     // Fallback replay if loop is ignored on any mobile browser
     weddingAudio.addEventListener('ended', function () {
-      if (isEnvelopeOpen) {
+      if (isEnvelopeOpen && !isAudioMuted) {
         weddingAudio.currentTime = 0;
         weddingAudio.play().catch(() => {});
       }
@@ -1090,7 +741,7 @@
 
     // Pause when page is hidden/closed, resume when visible again while card is open
     document.addEventListener('visibilitychange', function () {
-      if (!isEnvelopeOpen || !weddingAudio) return;
+      if (!isEnvelopeOpen || isAudioMuted || !weddingAudio) return;
       if (document.hidden) {
         weddingAudio.pause();
       } else {
@@ -1104,6 +755,13 @@
         weddingAudio.currentTime = 0;
       }
     });
+
+    // Ensure audio starts on first user tap inside Patrika if browser delayed playback
+    insideCardScroll.addEventListener('pointerdown', function () {
+      if (isEnvelopeOpen && !isAudioMuted && weddingAudio && weddingAudio.paused) {
+        startWeddingAudio();
+      }
+    }, { passive: true });
 
     function openEnvelope() {
       if (isEnvelopeOpen) return;
@@ -1195,7 +853,7 @@
         'DTSTART:20261219T061000Z',
         'DTEND:20261219T093000Z',
         'SUMMARY:Wedding Ceremony: Hrishikesh & Aditi',
-        'DESCRIPTION:Wedding Muhurat at 11:40 AM. Engagement & Haldi on 18th Dec 2026 at 6:00 PM. Invited by The Sawant-Bhosle Family.',
+        'DESCRIPTION:Wedding Muhurat at 11:40 AM. Invited by The Sawant-Bhosale Family.',
         'LOCATION:Mahasainik Darbar Hall, Circuit House Road, Kalamba-Bawada Road, Line Bazaar, Kolhapur',
         'END:VEVENT',
         'END:VCALENDAR'
